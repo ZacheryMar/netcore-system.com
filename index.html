@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NetCore Systems - Productos</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Estilos generales */
+    :root{
+      --blue-600: #0b67d0;
+      --blue-800: #052a57;
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --muted: #6b7280;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:#0f1724;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+    }
+
+    /* Contenedor */
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    /* Header */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:20px;
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo-box{
+      width:48px;
+      height:48px;
+      background:linear-gradient(180deg,var(--blue-600),#0a4fb0);
+      border-radius:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      box-shadow: 0 6px 18px rgba(11,103,208,0.14);
+    }
+    .brand h1{
+      margin:0;
+      font-size:20px;
+      letter-spacing:0.6px;
+    }
+    .brand p{
+      margin:0;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    /* Controls */
+    .controls{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .search {
+      display:flex;
+      gap:8px;
+      align-items:center;
+      background:var(--card);
+      padding:8px 12px;
+      border-radius:999px;
+      box-shadow:0 2px 8px rgba(16,24,40,0.06);
+      border:1px solid rgba(12,20,40,0.04);
+    }
+    .search input{
+      border:0;
+      outline:0;
+      min-width:200px;
+      font-size:14px;
+    }
+    .filter-btn{
+      background:transparent;
+      border:1px solid rgba(12,20,40,0.08);
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .filter-btn.active{
+      background:var(--blue-600);
+      color:white;
+      border-color:transparent;
+      box-shadow:0 6px 18px rgba(11,103,208,0.14);
+    }
+
+    /* Grid productos */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px,1fr));
+      gap:18px;
+      margin-top:22px;
+    }
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:14px;
+      box-shadow:0 6px 18px rgba(12,20,40,0.06);
+      border:1px solid rgba(12,20,40,0.03);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .thumb{
+      height:160px;
+      border-radius:8px;
+      background:linear-gradient(180deg, #e9f2ff, #ffffff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:var(--blue-600);
+      font-size:14px;
+    }
+    .thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius:8px;
+    }
+    .product-title{
+      margin:0;
+      font-size:16px;
+      font-weight:600;
+    }
+    .product-desc{
+      margin:0;
+      font-size:13px;
+      color:var(--muted);
+      min-height:36px;
+    }
+    .price-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      margin-top:auto;
+    }
+    .price{
+      font-weight:700;
+      font-size:16px;
+    }
+    .btn{
+      background:var(--blue-600);
+      color:white;
+      border:0;
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .outline{
+      background:transparent;
+      border:1px solid rgba(12,20,40,0.08);
+      color:var(--blue-800);
+    }
+
+    /* Modal */
+    .modal-backdrop{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background:rgba(3,7,18,0.45);
+      z-index:60;
+    }
+    .modal{
+      width:92%;
+      max-width:720px;
+      background:var(--card);
+      border-radius:12px;
+      padding:18px;
+      box-shadow:0 20px 60px rgba(2,6,23,0.6);
+    }
+    .modal .top{
+      display:flex;
+      gap:16px;
+      align-items:flex-start;
+    }
+    .modal .top .thumb{height:180px; width:220px; flex:0 0 220px;}
+    .modal .top .thumb img {
+      width:100%;
+      height:auto;
+      border-radius:8px;
+    }
+    .modal .top .info{flex:1;}
+    .close{
+      float:right;
+      background:transparent;
+      border:0;
+      font-weight:700;
+      font-size:18px;
+      cursor:pointer;
+    }
+
+    /* Footer */
+    footer{
+      margin-top:28px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* Responsive */
+    @media (max-width:640px){
+      .modal .top{flex-direction:column;}
+      .modal .top .thumb{width:100%;}
+      header{flex-direction:column; align-items:flex-start; gap:12px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo-box">N</div>
+        <div>
+          <h1>NetCore Systems</h1>
+          <p>Potencia y tecnología al alcance de tu mano</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="search" role="search">
+          <input id="searchInput" placeholder="Buscar por modelo o característica (ej. 'HP Pavilion' o 'Note 13')" />
+          <button class="filter-btn" id="clearSearch">Limpiar</button>
+        </div>
+
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="hp">Portátiles HP</button>
+        <button class="filter-btn" data-filter="redmi">Celulares Redmi</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="grid" id="productGrid">
+        <!-- Productos generados por JavaScript -->
+      </section>
+    </main>
+
+    <footer>
+      NetCore Systems • Venta de portátiles HP y celulares Redmi • Atención y garantía local
+    </footer>
+  </div>
+
+  <!-- Modal detalle producto -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="close" id="closeModal">×</button>
+      <div class="top">
+        <div class="thumb" id="modalImage">
+          <!-- imagen modal -->
+        </div>
+        <div class="info">
+          <h2 id="modalTitle">Título del producto</h2>
+          <p id="modalSubtitle" style="color:var(--muted); margin-top:6px;">Marca · Categoría</p>
+          <p id="modalDesc" style="margin-top:12px; color:var(--muted);"></p>
+
+          <div style="display:flex; gap:12px; margin-top:16px; align-items:center;">
+            <div style="font-weight:700; font-size:18px;" id="modalPrice">$0</div>
+            <button class="btn" id="buyNow">Comprar ahora</button>
+            <button class="btn outline" id="closeAlt">Cerrar</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Datos de ejemplo con campo imgUrl
+    const products = [
+      {
+        id: 1,
+        category: "hp",
+        brand: "HP",
+        model: "HP Pavilion 15",
+        subtitle: "Intel Core i5 · 8GB RAM · 512GB SSD",
+        price: "1.899.000 COP",
+        imgUrl: "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRAmeZB-kyK6SCK6Mv3wZgoIRrR2FQwG5sSjcgTqrW7mxwc7mnPp_3lUvdgULRDnQB2fS5yVc9ZIibbmZVZSIp7CyLEL3neHQB3-jW_ju8BU9ip_maOgfmv8Q",
+        desc: "Portátil equilibrado para trabajo y estudio."
+      },
+      {
+        id: 2,
+        category: "hp",
+        brand: "HP",
+        model: "HP Victus 16",
+        subtitle: "AMD Ryzen 7 · 16GB RAM · 1TB SSD",
+        price: "3.299.000 COP",
+        imgUrl: "data:image/avif;base64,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",
+        desc: "Orientado a rendimiento y gaming ligero."
+      },
+      {
+        id: 3,
+        category: "redmi",
+        brand: "Redmi",
+        model: "Redmi Note 13",
+        subtitle: "8GB RAM · 256GB",
+        price: "855.000 COP",
+        imgUrl: "data:image/jpeg;base64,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",
+        desc: "Celular equilibrado para fotos, redes y uso diario."
+      },
+      {
+        id: 4,
+        category: "redmi",
+        brand: "Redmi",
+        model: "Redmi Note 13 Pro",
+        subtitle: "12GB RAM · Cámara Pro",
+        price: "1.499.000 COP",
+        imgUrl: "data:image/webp;base64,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",
+        desc: "Versión avanzada con mejor cámara y rendimiento."
+      }
+    ];
+
+    // Referencias DOM
+    const productGrid = document.getElementById("productGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn[data-filter]");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearch = document.getElementById("clearSearch");
+
+    // Modal
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalImage = document.getElementById("modalImage");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSubtitle = document.getElementById("modalSubtitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalPrice = document.getElementById("modalPrice");
+    const closeModal = document.getElementById("closeModal");
+    const closeAlt = document.getElementById("closeAlt");
+    const buyNow = document.getElementById("buyNow");
+
+    // Función para renderizar tarjetas
+    function renderProducts(list){
+      productGrid.innerHTML = "";
+      if(list.length === 0){
+        productGrid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:30px; color:var(--muted)">No se encontraron productos.</div>';
+        return;
+      }
+      list.forEach(p => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="thumb" aria-hidden="true">
+            <img src="${p.imgUrl}" alt="${p.brand} ${p.model}" />
+          </div>
+          <div>
+            <h3 class="product-title">${p.brand} ${p.model}</h3>
+            <p class="product-desc">${p.subtitle}</p>
+            <div class="price-row">
+              <div class="price">${p.price}</div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn" data-id="${p.id}">Detalles</button>
+                <button class="btn outline" data-id="buy-${p.id}">Contactar</button>
+              </div>
+            </div>
+          </div>
+        `;
+        productGrid.appendChild(card);
+      });
+
+      // Añadir listeners a botones generados
+      document.querySelectorAll(".card .btn").forEach(btn => {
+        const id = btn.getAttribute("data-id");
+        if(!id) return;
+        if(id.startsWith("buy-")){
+          btn.addEventListener("click", () => {
+            const pid = parseInt(id.split("-")[1], 10);
+            const prod = products.find(x => x.id === pid);
+            if(prod) alert("Contacto para compra: NetCore Systems\nProducto: " + prod.brand + " " + prod.model);
+          });
+        } else {
+          btn.addEventListener("click", () => {
+            const pid = parseInt(btn.getAttribute("data-id"), 10);
+            openModal(pid);
+          });
+        }
+      });
+    }
+
+    // Modal open
+    function openModal(id){
+      const prod = products.find(p => p.id === id);
+      if(!prod) return;
+      modalImage.innerHTML = `<img src="${prod.imgUrl}" alt="${prod.brand} ${prod.model}" />`;
+      modalTitle.textContent = prod.brand + " " + prod.model;
+      modalSubtitle.textContent = prod.subtitle;
+      modalDesc.textContent = prod.desc;
+      modalPrice.textContent = prod.price;
+      buyNow.onclick = () => {
+        alert("Gracias por elegir NetCore Systems. Contacto para compra: WhatsApp / Tienda física.");
+      };
+      modalBackdrop.style.display = "flex";
+    }
+
+    function closeModalFunc(){
+      modalBackdrop.style.display = "none";
+    }
+
+    closeModal.addEventListener("click", closeModalFunc);
+    closeAlt.addEventListener("click", closeModalFunc);
+    modalBackdrop.addEventListener("click", (e) => {
+      if(e.target === modalBackdrop) closeModalFunc();
+    });
+
+    // Filtros
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        applyFilters(filter, searchInput.value.trim());
+      });
+    });
+
+    // Buscar en vivo
+    searchInput.addEventListener("input", () => {
+      const activeBtn = document.querySelector(".filter-btn.active");
+      const filter = activeBtn ? activeBtn.dataset.filter : "all";
+      applyFilters(filter, searchInput.value.trim());
+    });
+
+    clearSearch.addEventListener("click", () => {
+      searchInput.value = "";
+      const activeBtn = document.querySelector(".filter-btn.active");
+      const filter = activeBtn ? activeBtn.dataset.filter : "all";
+      applyFilters(filter, "");
+    });
+
+    // Aplicar filtros
+    function applyFilters(filter, q){
+      const qLower = q.toLowerCase();
+      let filtered = products.slice();
+      if(filter === "hp") filtered = filtered.filter(p => p.category === "hp");
+      if(filter === "redmi") filtered = filtered.filter(p => p.category === "redmi");
+      if(qLower){
+        filtered = filtered.filter(p => {
+          return (p.brand + " " + p.model + " " + p.subtitle + " " + p.desc).toLowerCase().includes(qLower);
+        });
+      }
+      renderProducts(filtered);
+    }
+
+    // Render inicial
+    renderProducts(products);
+
+    // Atajos: tecla Esc cierra modal
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Escape") closeModalFunc();
+    });
+  </script>
+</body>
+</html>
